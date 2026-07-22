@@ -81,4 +81,18 @@ export const PROJECTS: Project[] = [
     demoUrl: "https://ariel-seijo.vercel.app",
     codeUrl: "https://github.com/ariel-seijo/portfolio",
   },
+  {
+    id: "bit",
+    title: "BiT - Orientación Personal",
+    status: "deployed",
+    description:
+      "MVP de 5 semanas desarrollado en Simulación Laboral de No Country. Integra un agente de IA con la API de Groq que recomienda acciones según tu estado de ánimo, vacantes y cursos.",
+    longDescription:
+      "MVP de 5 semanas desarrollado en Simulación Laboral de No Country. Integra un agente de IA con la API de Groq que recomienda acciones según tu estado de ánimo, vacantes y cursos.",
+    accentColor: "#22c55e",
+    techStack: ["python", "fastapi", "typescript", "react", "vite", "postgresql", "supabase"],
+    images: [],
+    demoUrl: "https://appbit-83.vercel.app/landing",
+    codeUrl: "https://github.com/No-Country-simulation/S06-26-NC-Equipo-83",
+  },
 ]
