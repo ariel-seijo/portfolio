@@ -66,22 +66,6 @@ export const PROJECTS: Project[] = [
     codeUrl: "https://github.com/ariel-seijo/Oid-Mortales",
   },
   {
-    id: "portfolio",
-    title: "Portfolio de Desarrollador",
-    status: "deployed",
-    description:
-      "Landing page con formulario de contacto funcional y secciones interactivas. Diseño sencillo y directo para encontrar la información rápidamente.",
-    longDescription:
-      "Portfolio personal estilo landing-page con formulario de contacto funcional y secciones interactivas. Diseño sencillo y directo para encontrar la información rápidamente.",
-    accentColor: "var(--color-accent)",
-    techStack: ["astro", "react", "typescript"],
-    images: [
-      { src: "/portfolio-1.webp", alt: "Vista principal de este portfolio" },
-    ],
-    demoUrl: "https://ariel-seijo.vercel.app",
-    codeUrl: "https://github.com/ariel-seijo/portfolio",
-  },
-  {
     id: "bit",
     title: "BiT - Orientación Personal",
     status: "deployed",
@@ -102,5 +86,21 @@ export const PROJECTS: Project[] = [
     ],
     demoUrl: "https://appbit-83.vercel.app/landing",
     codeUrl: "https://github.com/No-Country-simulation/S06-26-NC-Equipo-83",
+  },
+  {
+    id: "portfolio",
+    title: "Portfolio de Desarrollador",
+    status: "deployed",
+    description:
+      "Landing page con formulario de contacto funcional y secciones interactivas. Diseño sencillo y directo para encontrar la información rápidamente.",
+    longDescription:
+      "Portfolio personal estilo landing-page con formulario de contacto funcional y secciones interactivas. Diseño sencillo y directo para encontrar la información rápidamente.",
+    accentColor: "var(--color-accent)",
+    techStack: ["astro", "react", "typescript"],
+    images: [
+      { src: "/portfolio-1.webp", alt: "Vista principal de este portfolio" },
+    ],
+    demoUrl: "https://ariel-seijo.vercel.app",
+    codeUrl: "https://github.com/ariel-seijo/portfolio",
   },
 ]
