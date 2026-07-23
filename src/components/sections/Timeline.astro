@@ -1,0 +1,851 @@
+---
+interface Metric {
+  value: string;
+  label: string;
+}
+
+interface Achievement {
+  text: string;
+  metric?: string;
+}
+
+interface Experience {
+  id: string;
+  role: string;
+  company: string;
+  companyUrl?: string;
+  location: string;
+  period: string;
+  isCurrent: boolean;
+  hideBadge?: boolean;
+  description: string;
+  achievements: Achievement[];
+  techStack: string[];
+  metrics: Metric[];
+}
+
+const experiences: Experience[] = [
+  {
+    id: "nocountry-current",
+    role: "Full Stack Developer",
+    company: "No Country",
+    companyUrl: "https://nocountry.tech/",
+    location: "Remoto",
+    period: "Jul. 2026 — Actualidad",
+    isCurrent: true,
+    hideBadge: true,
+    description:
+      `Desarrollo de un MVP en 5 semanas para <a href="https://dev.physaflow.com/" target="_blank" rel="noopener noreferrer" class="description-link">PhysaFlow</a>, colaborando en un equipo de 4 desarrolladores y 1 QA para una empresa real.`,
+    achievements: [
+      {
+        text: "Desarrollo full stack con Next.js y TypeScript",
+      },
+      {
+        text: "Implementación de interfaces responsivas",
+      },
+      {
+        text: "Colaboración en arquitectura y componentes reutilizables",
+      },
+      {
+        text: "Optimización de rendimiento y trabajo bajo metodología Scrum",
+      },
+    ],
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "MDX", "Vercel"],
+    metrics: [],
+  },
+  {
+    id: "nocountry",
+    role: "Full Stack / Backend Lead",
+    company: "No Country",
+    companyUrl: "https://nocountry.tech/",
+    location: "Remoto",
+    period: "Jun 2026 — Jul 2026",
+    isCurrent: false,
+    description:
+      "Lideré un equipo de 3 desarrolladores backend y colaboré en el desarrollo full stack de un MVP funcional para una empresa real, cumpliendo un cronograma de 5 semanas.",
+    achievements: [
+      {
+        text: "Distribuí las tareas, revisé pull requests y resolví bloqueos técnicos del equipo",
+      },
+      {
+        text: "Desarrollé e integré un agente de IA con Python, FastAPI y Groq API",
+      },
+      {
+        text: "Diseñé e implementé la interfaz de usuario con React, Vite y Tailwind CSS",
+      },
+      {
+        text: "Configuré la arquitectura inicial del proyecto (monorepo, estructura de módulos y base de datos)",
+      },
+      {
+        text: "Realicé testing exploratorio y resolución de bugs para asegurar la calidad del MVP",
+      },
+    ],
+    techStack: ["Python", "FastAPI", "React", "Vite", "TypeScript", "PostgreSQL", "Supabase", "Vercel", "Render"],
+    metrics: [],
+  },
+];
+---
+
+<section id="experiencia" class="section-wrapper timeline-section">
+  <div class="section-heading reveal-item">
+    <h2 class="title-block">
+      <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
+      <span class="title-main">Experiencia</span>
+      <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
+    </h2>
+  </div>
+
+  <div class="timeline-container stagger-children">
+    {
+      experiences.map((exp, i) => {
+        const side = i % 2 === 0 ? "left" : "right";
+        return (
+          <article
+            class={`timeline-item timeline-item--${side} stagger-${i + 1}`}
+            aria-label={`${exp.role} en ${exp.company}`}
+          >
+            <!-- Desktop connector line + dot -->
+            <div class="timeline-connector" aria-hidden="true">
+              <span class="timeline-connector__line"></span>
+              <span class="timeline-connector__dot" class:list={{ "dot--current": exp.isCurrent }}>
+                {exp.isCurrent && <span class="dot-pulse" aria-hidden="true"></span>}
+              </span>
+            </div>
+
+            <!-- Card -->
+            <div class="timeline-card">
+              <!-- Header -->
+              <div class="timeline-card__header">
+                <div class="timeline-card__header-left">
+                  <h3 class="timeline-card__role">{exp.role}</h3>
+                  <div class="timeline-card__meta">
+                    {exp.companyUrl ? (
+                      <a
+                        href={exp.companyUrl}
+                        class="timeline-card__company"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {exp.company}
+                        <svg
+                          width="12"
+                          height="12"
+                          viewBox="0 0 12 12"
+                          fill="none"
+                          aria-hidden="true"
+                          class="external-icon"
+                        >
+                          <path
+                            d="M3.5 8.5L8.5 3.5M8.5 3.5H4.5M8.5 3.5V7.5"
+                            stroke="currentColor"
+                            stroke-width="1.2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </a>
+                    ) : (
+                      <span class="timeline-card__company">{exp.company}</span>
+                    )}
+                    <span class="timeline-card__separator" aria-hidden="true">·</span>
+                    <span class="timeline-card__location">{exp.location}</span>
+                  </div>
+                </div>
+
+                <div class="timeline-card__header-right">
+                  {exp.isCurrent && !exp.hideBadge && <span class="current-badge">Actual</span>}
+                  <time class="timeline-card__period">{exp.period}</time>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <p class="timeline-card__description" set:html={exp.description}></p>
+
+              <!-- Achievements -->
+              <ul class="timeline-card__achievements">
+                {exp.achievements.map((ach) => (
+                  <li class="achievement-item">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      aria-hidden="true"
+                      class="achievement-icon"
+                    >
+                      <path
+                        d="M3 7.5L5.5 10L11 4"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <span class="achievement-text">{ach.text}</span>
+                    {ach.metric && <mark class="achievement-metric">{ach.metric}</mark>}
+                  </li>
+                ))}
+              </ul>
+
+              <!-- Tech stack -->
+              <div class="timeline-card__tech">
+                {exp.techStack.map((tech) => (
+                  <span class="tech-pill">{tech}</span>
+                ))}
+              </div>
+
+              <!-- Metrics row -->
+              {exp.metrics.length > 0 && (
+                <div class="timeline-card__metrics">
+                  {exp.metrics.map((m) => (
+                    <div class="metric-box">
+                      <span class="metric-box__value">{m.value}</span>
+                      {m.label && <span class="metric-box__label">{m.label}</span>}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>
+
+<style>
+  /* ════════════════════════════════════════════════════════
+     SECTION
+     ════════════════════════════════════════════════════════ */
+  .timeline-section {
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .section-heading {
+    padding: 0 var(--content-padding);
+  }
+
+  /* ════════════════════════════════════════════════════════
+     TIMELINE CONTAINER
+     ════════════════════════════════════════════════════════ */
+  .timeline-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    width: 100%;
+    max-width: 1040px;
+    padding-inline: var(--content-padding);
+  }
+
+  /* ── Center line (desktop) ──────────────────────────── */
+  .timeline-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgb(139 92 246 / 0.2) 15%,
+      rgb(139 92 246 / 0.2) 85%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  /* ════════════════════════════════════════════════════════
+     TIMELINE ITEM — alternating left/right on desktop
+     ════════════════════════════════════════════════════════ */
+  .timeline-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  /* ── Left-aligned items ─────────────────────────────── */
+  .timeline-item--left {
+    justify-content: flex-start;
+    padding-right: calc(50% + var(--space-8));
+  }
+
+  .timeline-item--left .timeline-connector {
+    right: calc(50% + var(--space-8) - 1px);
+  }
+
+  /* ── Right-aligned items ────────────────────────────── */
+  .timeline-item--right {
+    justify-content: flex-end;
+    padding-left: calc(50% + var(--space-8));
+  }
+
+  .timeline-item--right .timeline-connector {
+    left: calc(50% + var(--space-8) - 1px);
+    flex-direction: row-reverse;
+  }
+
+  /* ════════════════════════════════════════════════════════
+     CONNECTOR (horizontal line + dot on the center axis)
+     ════════════════════════════════════════════════════════ */
+  .timeline-connector {
+    position: absolute;
+    top: 28px; /* vertical center of the first content block */
+    display: flex;
+    align-items: center;
+    gap: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .timeline-connector__line {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: rgb(139 92 246 / 0.3);
+    flex-shrink: 0;
+  }
+
+  .timeline-connector__dot {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    border: 2px solid var(--color-bg-surface);
+    box-shadow:
+      0 0 0 3px rgb(139 92 246 / 0.2),
+      0 0 12px rgb(139 92 246 / 0.15);
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .dot--current {
+    width: 16px;
+    height: 16px;
+    background: #4ade80;
+    border-color: var(--color-bg-surface);
+    box-shadow:
+      0 0 0 3px rgb(74 222 128 / 0.2),
+      0 0 12px rgb(74 222 128 / 0.15);
+  }
+
+  .dot-pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: rgb(74 222 128 / 0.25);
+    animation: dotPulse 2s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes dotPulse {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    50% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  /* ════════════════════════════════════════════════════════
+     CARD — Glassmorphism
+     ════════════════════════════════════════════════════════ */
+  .timeline-card {
+    position: relative;
+    width: 100%;
+    background: rgb(19 19 23 / 0.5);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--color-border-default);
+    border-radius: 16px;
+    padding: var(--space-6) var(--space-6) var(--space-5);
+    overflow: hidden;
+    transition:
+      border-color 0.35s var(--ease-out-quint),
+      transform 0.4s var(--ease-spring),
+      box-shadow 0.4s var(--ease-out-quint),
+      background 0.3s var(--ease-out-quint);
+  }
+
+  .timeline-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 70% 70% at 70% 20%,
+      rgb(139 92 246 / 0.05) 0%,
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out-quint);
+    pointer-events: none;
+  }
+
+  .timeline-card:hover {
+    border-color: rgb(139 92 246 / 0.25);
+    transform: translateY(-3px);
+    box-shadow:
+      0 8px 32px rgb(0 0 0 / 0.4),
+      0 0 48px rgb(139 92 246 / 0.05);
+    background: rgb(19 19 23 / 0.65);
+  }
+
+  .timeline-card:hover::before {
+    opacity: 1;
+  }
+
+  /* ════════════════════════════════════════════════════════
+     CARD HEADER
+     ════════════════════════════════════════════════════════ */
+  .timeline-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+
+  .timeline-card__header-left {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .timeline-card__role {
+    font-family: var(--font-sans);
+    font-size: clamp(1.0625rem, 1.8vw + 0.2rem, 1.25rem);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    letter-spacing: -0.02em;
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .timeline-card__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    font-size: clamp(0.8125rem, 1.2vw + 0.1rem, 0.875rem);
+    color: var(--color-text-secondary);
+  }
+
+  .timeline-card__company {
+    font-weight: 500;
+    color: var(--color-accent);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: filter 0.2s var(--ease-out-quint);
+  }
+
+  .timeline-card__company:hover {
+    filter: brightness(1.2);
+  }
+
+  .external-icon {
+    opacity: 0.6;
+    transition: opacity 0.2s var(--ease-out-quint);
+  }
+
+  .timeline-card__company:hover .external-icon {
+    opacity: 1;
+  }
+
+  .timeline-card__separator {
+    color: rgb(255 255 255 / 0.15);
+  }
+
+  .timeline-card__location {
+    color: var(--color-text-tertiary);
+  }
+
+  .timeline-card__header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-1);
+    flex-shrink: 0;
+  }
+
+  .current-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 600;
+    color: #4ade80;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: rgb(74 222 128 / 0.08);
+    border: 1px solid rgb(74 222 128 / 0.15);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    line-height: 1.4;
+  }
+
+  .timeline-card__period {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-text-tertiary);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  /* ════════════════════════════════════════════════════════
+     DESCRIPTION
+     ════════════════════════════════════════════════════════ */
+  .timeline-card__description {
+    font-size: clamp(0.8125rem, 1.2vw + 0.1rem, 0.9375rem);
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin: 0 0 var(--space-4);
+  }
+
+  .description-link {
+    color: var(--color-accent);
+    font-weight: 500;
+    text-decoration: none;
+    transition: filter 0.2s var(--ease-out-quint);
+  }
+
+  .description-link:hover {
+    filter: brightness(1.2);
+    text-decoration: underline;
+  }
+
+  /* ════════════════════════════════════════════════════════
+     ACHIEVEMENTS
+     ════════════════════════════════════════════════════════ */
+  .timeline-card__achievements {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  .achievement-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: clamp(0.75rem, 1vw + 0.1rem, 0.8125rem);
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+  }
+
+  .achievement-icon {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--color-accent);
+    opacity: 0.7;
+  }
+
+  .achievement-text {
+    flex: 1;
+  }
+
+  .achievement-metric {
+    display: inline-block;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 600;
+    color: #4ade80;
+    background: rgb(74 222 128 / 0.08);
+    border: 1px solid rgb(74 222 128 / 0.12);
+    padding: 0.1rem 0.5rem;
+    border-radius: 6px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  /* ════════════════════════════════════════════════════════
+     TECH STACK PILLS
+     ════════════════════════════════════════════════════════ */
+  .timeline-card__tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .tech-pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    color: var(--color-accent);
+    background: var(--color-accent-muted);
+    border: 1px solid rgb(139 92 246 / 0.12);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    transition:
+      background 0.25s var(--ease-out-quint),
+      border-color 0.25s var(--ease-out-quint);
+  }
+
+  .timeline-card:hover .tech-pill {
+    background: rgb(139 92 246 / 0.18);
+    border-color: rgb(139 92 246 / 0.25);
+  }
+
+  /* ════════════════════════════════════════════════════════
+     METRICS ROW
+     ════════════════════════════════════════════════════════ */
+  .timeline-card__metrics {
+    display: flex;
+    gap: var(--space-3);
+    border-top: 1px solid var(--color-border-default);
+    padding-top: var(--space-3);
+  }
+
+  .metric-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: var(--space-2) var(--space-1);
+    background: rgb(255 255 255 / 0.02);
+    border: 1px solid rgb(255 255 255 / 0.03);
+    border-radius: 10px;
+    transition:
+      border-color 0.3s var(--ease-out-quint),
+      background 0.3s var(--ease-out-quint);
+  }
+
+  .timeline-card:hover .metric-box {
+    border-color: rgb(139 92 246 / 0.12);
+    background: rgb(139 92 246 / 0.04);
+  }
+
+  .metric-box__value {
+    font-size: clamp(0.75rem, 1.2vw + 0.1rem, 0.875rem);
+    font-weight: 600;
+    color: var(--color-accent);
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .metric-box__label {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    font-weight: 500;
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  /* ════════════════════════════════════════════════════════
+     DESKTOP — side alternation via nth-child
+     ════════════════════════════════════════════════════════ */
+  @media (min-width: 861px) {
+    .timeline-section {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .timeline-container {
+      gap: var(--space-10);
+    }
+
+    .timeline-item--left .timeline-connector {
+      right: calc(50% - 27px);
+    }
+
+    .timeline-item--right .timeline-connector {
+      left: calc(50% - 27px);
+    }
+
+    /* Wider card space on desktop */
+    .timeline-item--left {
+      padding-right: calc(50% + var(--space-10));
+    }
+
+    .timeline-item--right {
+      padding-left: calc(50% + var(--space-10));
+    }
+
+    .timeline-card__header {
+      flex-direction: row;
+    }
+
+    /* Left items: align text left, connector goes rightward from card */
+    .timeline-item--left .timeline-card {
+      text-align: left;
+    }
+
+    .timeline-item--left .timeline-card__header {
+      flex-direction: row;
+    }
+
+    /* Right items: align text left too (just positioned on right) */
+    .timeline-item--right .timeline-card {
+      text-align: left;
+    }
+  }
+
+  /* ════════════════════════════════════════════════════════
+     MOBILE — stacked, line on left
+     ════════════════════════════════════════════════════════ */
+  @media (max-width: 860px) {
+    .timeline-section {
+      min-height: auto;
+    }
+
+    .timeline-container {
+      gap: var(--space-6);
+      padding-inline: 0;
+      max-width: 600px;
+      margin-inline: auto;
+    }
+
+    /* Override the desktop center line — move to left edge */
+    .timeline-container::before {
+      left: 20px;
+      transform: none;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgb(139 92 246 / 0.2) 8%,
+        rgb(139 92 246 / 0.2) 92%,
+        transparent 100%
+      );
+    }
+
+    .timeline-item {
+      padding: 0 !important;
+      padding-left: 48px !important;
+      justify-content: flex-start;
+    }
+
+    .timeline-connector {
+      left: 13px !important;
+      right: auto !important;
+      top: 24px;
+    }
+
+    .timeline-connector__line {
+      width: 14px;
+    }
+
+    .timeline-connector__dot {
+      width: 12px;
+      height: 12px;
+    }
+
+    .dot--current {
+      width: 14px;
+      height: 14px;
+    }
+
+    .timeline-card {
+      border-radius: 14px;
+      padding: var(--space-5);
+    }
+
+    .timeline-card__header {
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .timeline-card__header-right {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .timeline-card__metrics {
+      flex-direction: row;
+      gap: var(--space-2);
+    }
+
+    .metric-box {
+      padding: var(--space-2) var(--space-1);
+    }
+  }
+
+  /* ════════════════════════════════════════════════════════
+     SMALL MOBILE
+     ════════════════════════════════════════════════════════ */
+  @media (max-width: 480px) {
+    .timeline-item {
+      padding-left: 40px !important;
+    }
+
+    .timeline-container::before {
+      left: 16px;
+    }
+
+    .timeline-connector {
+      left: 9px !important;
+      top: 20px;
+    }
+
+    .timeline-connector__line {
+      width: 10px;
+    }
+
+    .timeline-card {
+      padding: var(--space-4);
+      border-radius: 12px;
+    }
+
+    .timeline-card__achievements {
+      gap: var(--space-2);
+    }
+
+    .achievement-item {
+      flex-wrap: wrap;
+      gap: var(--space-1);
+    }
+
+    .timeline-card__metrics {
+      flex-wrap: wrap;
+    }
+
+    .metric-box {
+      min-width: calc(33.33% - var(--space-2));
+    }
+  }
+
+  /* ════════════════════════════════════════════════════════
+     REDUCED MOTION
+     ════════════════════════════════════════════════════════ */
+  @media (prefers-reduced-motion: reduce) {
+    .timeline-card {
+      transition: none;
+    }
+
+    .dot-pulse {
+      animation: none;
+      display: none;
+    }
+
+    .tech-pill {
+      transition: none;
+    }
+
+    .metric-box {
+      transition: none;
+    }
+  }
+</style>
