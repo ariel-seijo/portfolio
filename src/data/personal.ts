@@ -33,7 +33,7 @@ export const PERSONAL: PersonalInfo = {
   fullName: "Hugo Ariel Seijo",
   email: "hariel.seijo@gmail.com",
   location: "Buenos Aires, Argentina",
-  cvPath: "/Hugo_FullStack_Developer.pdf",
+  cvPath: "/Hugo-Seijo-FullStack.pdf",
   avatar: {
     hero: "/avatar-img.webp",
     profile: "/avatar-profile-img.webp",
