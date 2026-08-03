@@ -1,5 +1,5 @@
 import { useRef, useEffect, useCallback } from "react";
-import { TECH_DATA } from "@data/techData";
+import { TECH_DATA, TECH_GROUPS } from "@data/techData";
 import { getSvglIcon, scopeSvgIds } from "@data/svglIcons";
 import "./TechCardGrid.css";
 
@@ -100,16 +100,38 @@ function TechCard({ id, name, color }: TechCardProps) {
 export default function TechCardGrid() {
   return (
     <div className="tech-card-grid-wrapper reveal-item">
-      <div className="tech-card-grid">
-        {TECH_DATA.map((tech) => (
-          <TechCard
-            key={tech.id}
-            id={tech.id}
-            name={tech.name}
-            color={tech.color}
-          />
-        ))}
-      </div>
+      {TECH_GROUPS.map((group) => {
+        const items = TECH_DATA.filter((tech) => tech.category === group.category);
+        return (
+          <section key={group.category} className="tech-group">
+            <h3 className="tech-group__title">{group.title}</h3>
+            {group.category === "tools" ? (
+              <div className="tool-pills">
+                {items.map((tech) => (
+                  <span
+                    key={tech.id}
+                    className="tool-pill"
+                    style={{ "--brand-color": tech.color } as React.CSSProperties}
+                  >
+                    {tech.name}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <div className="tech-card-grid">
+                {items.map((tech) => (
+                  <TechCard
+                    key={tech.id}
+                    id={tech.id}
+                    name={tech.name}
+                    color={tech.color}
+                  />
+                ))}
+              </div>
+            )}
+          </section>
+        );
+      })}
     </div>
   );
 }
