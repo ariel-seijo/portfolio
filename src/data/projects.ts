@@ -4,11 +4,13 @@ export interface ProjectImage {
 }
 
 export type ProjectStatus = "deployed" | "development"
+export type ProjectCategory = "collaborative" | "personal"
 
 export interface Project {
   id: string
   title: string
   status: ProjectStatus
+  category: ProjectCategory
   description: string
   longDescription?: string
   accentColor?: string
@@ -24,6 +26,7 @@ export const PROJECTS: Project[] = [
     id: "electroshop",
     title: "ElectroShop - Tienda de Hardware",
     status: "deployed",
+    category: "personal",
     description:
       "Desarrollo full stack de ecommerce con carrito de compras, autenticación, gestión de inventario, panel de admin con CRUD propio y checkout simulado.",
     longDescription:
@@ -48,6 +51,7 @@ export const PROJECTS: Project[] = [
     id: "oid",
     title: "Oid Mortales - Test de Nivelación Inglés",
     status: "deployed",
+    category: "personal",
     description:
       "Plataforma que combina inglés con historia argentina. Test nivelatorio con cuatro variantes de ejercicios, treinta en total, y resultados basados en el CEFR.",
     longDescription:
@@ -69,6 +73,7 @@ export const PROJECTS: Project[] = [
     id: "bit",
     title: "BiT - Orientación Personal",
     status: "deployed",
+    category: "collaborative",
     description:
       "MVP de 5 semanas desarrollado en Simulación Laboral de No Country. Integra un agente de IA con la API de Groq que recomienda acciones según tu estado de ánimo, vacantes y cursos.",
     longDescription:
@@ -91,6 +96,7 @@ export const PROJECTS: Project[] = [
     id: "portfolio",
     title: "Portfolio de Desarrollador",
     status: "deployed",
+    category: "personal",
     description:
       "Landing page con formulario de contacto funcional y secciones interactivas. Diseño sencillo y directo para encontrar la información rápidamente.",
     longDescription:
