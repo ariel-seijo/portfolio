@@ -3,26 +3,32 @@ import ProjectCardGrid from "@components/react/ProjectCardGrid.tsx";
 import ProjectLightbox from "@components/react/ProjectLightbox.tsx";
 import { PROJECTS } from "@data/projects";
 
-const collaborativeProjects = PROJECTS.filter((p) => p.category === "collaborative");
+const collaborativeProjects = PROJECTS.filter(
+  (p) => p.category === "collaborative",
+);
 const personalProjects = PROJECTS.filter((p) => p.category === "personal");
 ---
 
 <section id="proyectos" class="section-wrapper projects-section">
   <div class="section-heading reveal-item">
     <h2 class="title-block">
-      <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
+      <span class="bracket bracket--open" aria-hidden="true">
+        &lt;
+      </span>
       <span class="title-main">Proyectos</span>
-      <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
+      <span class="bracket bracket--close" aria-hidden="true">
+        /&gt;
+      </span>
     </h2>
   </div>
 
   <div class="projects-group reveal-item">
-    <h3 class="projects-group__title">Proyectos colaborativos</h3>
+    <h3 class="projects-group__title">Grupales</h3>
     <ProjectCardGrid projects={collaborativeProjects} client:load />
   </div>
 
   <div class="projects-group reveal-item">
-    <h3 class="projects-group__title">Proyectos personales</h3>
+    <h3 class="projects-group__title">Personales</h3>
     <ProjectCardGrid projects={personalProjects} client:load />
   </div>
 
