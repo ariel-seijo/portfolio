@@ -33,7 +33,7 @@ export const PERSONAL: PersonalInfo = {
   fullName: "Hugo Ariel Seijo",
   email: "hariel.seijo@gmail.com",
   location: "Buenos Aires, Argentina",
-  cvPath: "/Hugo-Seijo-FullStack.pdf",
+  cvPath: "/CV_HugoArielSeijo.pdf",
   avatar: {
     hero: "/avatar-img.webp",
     profile: "/avatar-profile-img.webp",
@@ -65,14 +65,14 @@ export const STATS: StatConfig[] = [
     duration: 2500,
   },
   {
-    target: 300,
+    target: 900,
     prefix: "+",
     label: "Commits realizados",
     variant: "cyan",
     duration: 2500,
   },
   {
-    target: 3,
+    target: 4,
     prefix: "+",
     label: "Proyectos completados",
     variant: "red",

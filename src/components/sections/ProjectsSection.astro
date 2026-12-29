@@ -2,18 +2,36 @@
 import ProjectCardGrid from "@components/react/ProjectCardGrid.tsx";
 import ProjectLightbox from "@components/react/ProjectLightbox.tsx";
 import { PROJECTS } from "@data/projects";
+
+const collaborativeProjects = PROJECTS.filter(
+  (p) => p.category === "collaborative",
+);
+const personalProjects = PROJECTS.filter((p) => p.category === "personal");
 ---
 
 <section id="proyectos" class="section-wrapper projects-section">
   <div class="section-heading reveal-item">
     <h2 class="title-block">
-      <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
+      <span class="bracket bracket--open" aria-hidden="true">
+        &lt;
+      </span>
       <span class="title-main">Proyectos</span>
-      <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
+      <span class="bracket bracket--close" aria-hidden="true">
+        /&gt;
+      </span>
     </h2>
   </div>
 
-  <ProjectCardGrid projects={PROJECTS} client:load />
+  <div class="projects-group reveal-item">
+    <h3 class="projects-group__title">Grupales</h3>
+    <ProjectCardGrid projects={collaborativeProjects} client:load />
+  </div>
+
+  <div class="projects-group reveal-item">
+    <h3 class="projects-group__title">Personales</h3>
+    <ProjectCardGrid projects={personalProjects} client:load />
+  </div>
+
   <ProjectLightbox projects={PROJECTS} client:load />
 </section>
 
@@ -24,6 +42,23 @@ import { PROJECTS } from "@data/projects";
     justify-content: center;
     align-items: center;
     padding: 24px;
+  }
+
+  .projects-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .projects-group__title {
+    font-size: clamp(1.125rem, 2vw + 0.25rem, 1.5rem);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    letter-spacing: -0.01em;
+    margin: 0;
+    text-align: center;
   }
 
   @media (max-width: 640px) {

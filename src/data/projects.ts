@@ -4,11 +4,13 @@ export interface ProjectImage {
 }
 
 export type ProjectStatus = "deployed" | "development"
+export type ProjectCategory = "collaborative" | "personal"
 
 export interface Project {
   id: string
   title: string
   status: ProjectStatus
+  category: ProjectCategory
   description: string
   longDescription?: string
   accentColor?: string
@@ -24,6 +26,7 @@ export const PROJECTS: Project[] = [
     id: "electroshop",
     title: "ElectroShop - Tienda de Hardware",
     status: "deployed",
+    category: "personal",
     description:
       "Desarrollo full stack de ecommerce con carrito de compras, autenticación, gestión de inventario, panel de admin con CRUD propio y checkout simulado.",
     longDescription:
@@ -48,6 +51,7 @@ export const PROJECTS: Project[] = [
     id: "oid",
     title: "Oid Mortales - Test de Nivelación Inglés",
     status: "deployed",
+    category: "personal",
     description:
       "Plataforma que combina inglés con historia argentina. Test nivelatorio con cuatro variantes de ejercicios, treinta en total, y resultados basados en el CEFR.",
     longDescription:
@@ -69,11 +73,12 @@ export const PROJECTS: Project[] = [
     id: "bit",
     title: "BiT - Orientación Personal",
     status: "deployed",
+    category: "collaborative",
     description:
       "MVP de 5 semanas desarrollado en Simulación Laboral de No Country. Integra un agente de IA con la API de Groq que recomienda acciones según tu estado de ánimo, vacantes y cursos.",
     longDescription:
       "MVP de 5 semanas desarrollado en Simulación Laboral de No Country. Integra un agente de IA con la API de Groq que recomienda acciones según tu estado de ánimo, vacantes y cursos.",
-    accentColor: "#22c55e",
+    accentColor: "#0066ff",
     techStack: ["python", "fastapi", "typescript", "react", "vite", "postgresql", "supabase"],
     images: [
       { src: "/bit-1.webp", alt: "Landing page de BiT - Orientación Personal" },
@@ -88,9 +93,30 @@ export const PROJECTS: Project[] = [
     codeUrl: "https://github.com/No-Country-simulation/S06-26-NC-Equipo-83",
   },
   {
+    id: "physaflow",
+    title: "PhysaFlow - Web de Reporte",
+    status: "deployed",
+    category: "collaborative",
+    description:
+      "MVP de 5 semanas desarrollado en Simulación Laboral de No Country. Una web de reporte que integra un chatbot IA, gráficos interactivos, descarga en PDF y dark mode.",
+    longDescription:
+      "MVP de 5 semanas desarrollado en Simulación Laboral de No Country. Una web de reporte que integra un chatbot IA, gráficos interactivos, descarga en PDF y dark mode.",
+    accentColor: "#005f08",
+    techStack: ["nextjs", "typescript", "groq", "tailwindcss", "pchart", "mdx"],
+    images: [
+      { src: "/pflow-1.webp", alt: "Vista principal de PhysaFlow - Web de Reporte" },
+      { src: "/pflow-2.webp", alt: "Gráficos interactivos del reporte en PhysaFlow" },
+      { src: "/pflow-3.webp", alt: "Chatbot IA integrado en PhysaFlow" },
+      { src: "/pflow-4.webp", alt: "Vista en dark mode de PhysaFlow" },
+    ],
+    demoUrl: "https://physaflow-report.vercel.app/",
+    codeUrl: "https://github.com/No-Country-simulation/S07-26-Team-30",
+  },
+  {
     id: "portfolio",
     title: "Portfolio de Desarrollador",
     status: "deployed",
+    category: "personal",
     description:
       "Landing page con formulario de contacto funcional y secciones interactivas. Diseño sencillo y directo para encontrar la información rápidamente.",
     longDescription:
