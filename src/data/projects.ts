@@ -78,7 +78,7 @@ export const PROJECTS: Project[] = [
       "MVP de 5 semanas desarrollado en Simulación Laboral de No Country. Integra un agente de IA con la API de Groq que recomienda acciones según tu estado de ánimo, vacantes y cursos.",
     longDescription:
       "MVP de 5 semanas desarrollado en Simulación Laboral de No Country. Integra un agente de IA con la API de Groq que recomienda acciones según tu estado de ánimo, vacantes y cursos.",
-    accentColor: "#22c55e",
+    accentColor: "#0066ff",
     techStack: ["python", "fastapi", "typescript", "react", "vite", "postgresql", "supabase"],
     images: [
       { src: "/bit-1.webp", alt: "Landing page de BiT - Orientación Personal" },
@@ -91,6 +91,26 @@ export const PROJECTS: Project[] = [
     ],
     demoUrl: "https://appbit-83.vercel.app/landing",
     codeUrl: "https://github.com/No-Country-simulation/S06-26-NC-Equipo-83",
+  },
+  {
+    id: "physaflow",
+    title: "PhysaFlow - Web de Reporte",
+    status: "deployed",
+    category: "collaborative",
+    description:
+      "MVP de 5 semanas desarrollado en Simulación Laboral de No Country. Una web de reporte que integra un chatbot IA, gráficos interactivos, descarga en PDF y dark mode.",
+    longDescription:
+      "MVP de 5 semanas desarrollado en Simulación Laboral de No Country. Una web de reporte que integra un chatbot IA, gráficos interactivos, descarga en PDF y dark mode.",
+    accentColor: "#005f08",
+    techStack: ["nextjs", "typescript", "groq", "tailwindcss", "pchart", "mdx"],
+    images: [
+      { src: "/pflow-1.webp", alt: "Vista principal de PhysaFlow - Web de Reporte" },
+      { src: "/pflow-2.webp", alt: "Gráficos interactivos del reporte en PhysaFlow" },
+      { src: "/pflow-3.webp", alt: "Chatbot IA integrado en PhysaFlow" },
+      { src: "/pflow-4.webp", alt: "Vista en dark mode de PhysaFlow" },
+    ],
+    demoUrl: "https://physaflow-report.vercel.app/",
+    codeUrl: "https://github.com/No-Country-simulation/S07-26-Team-30",
   },
   {
     id: "portfolio",
