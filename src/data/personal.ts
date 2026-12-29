@@ -65,14 +65,14 @@ export const STATS: StatConfig[] = [
     duration: 2500,
   },
   {
-    target: 300,
+    target: 900,
     prefix: "+",
     label: "Commits realizados",
     variant: "cyan",
     duration: 2500,
   },
   {
-    target: 3,
+    target: 4,
     prefix: "+",
     label: "Proyectos completados",
     variant: "red",
